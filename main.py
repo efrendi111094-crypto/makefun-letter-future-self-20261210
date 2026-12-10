@@ -33,6 +33,9 @@ def main() -> None:
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(LETTER, encoding="utf-8")
+    # Read back and verify the write round-tripped exactly.
+    if output.read_text(encoding="utf-8") != LETTER:
+        raise SystemExit("round-trip check failed: entry.txt differs from letter text")
     print(f"Wrote {len(LETTER)} characters to {output}")
 
 
